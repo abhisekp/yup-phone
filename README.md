@@ -53,11 +53,11 @@ the same schema type, preserving required/optional/nullable/context/default
 inference and chainable Yup methods. TypeScript users only need the side-effect
 import; remove obsolete `@types/yup` when using Yup's built-in types.
 
-| Argument       | Default                           | Behavior                                                                                                                           |
-| -------------- | --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| `countryCode`  | `IN`                              | Country used to parse national numbers. International numbers retain their own calling code.                                       |
-| `strict`       | `false`                           | When true, validate against the requested region's rules and calling code. Shared service ranges can be valid in multiple regions. |
-| `errorMessage` | Existing regional/general message | Accepts Yup `${path}` interpolation.                                                                                               |
+| Argument       | Default                           | Behavior                                                                                                                                              |
+| -------------- | --------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `countryCode`  | `IN`                              | Uppercase two-letter country code used to parse national numbers (`in` is not the same as `IN`). International numbers retain their own calling code. |
+| `strict`       | `false`                           | When true, validate against the requested region's rules and calling code. Shared service ranges can be valid in multiple regions.                    |
+| `errorMessage` | Existing regional/general message | Accepts Yup `${path}` interpolation.                                                                                                                  |
 
 ```js
 const schema = yup.object({
