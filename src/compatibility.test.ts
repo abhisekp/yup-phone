@@ -75,6 +75,10 @@ describe('legacy contracts', () => {
     expect(string().phone('DE').isValidSync('+919876543210')).toBe(true);
     expect(string().phone('DE', true).isValidSync('+919876543210')).toBe(false);
   });
+  it('accepts full-width and Arabic-Indic digits', () => {
+    for (const value of ['９８７６５４３２１０', '٩٨٧٦٥٤٣٢١٠', '۹۸۷۶۵۴۳۲۱۰'])
+      expect(string().phone('IN').isValidSync(value)).toBe(true);
+  });
   it('accepts a custom message with the default region', () => {
     expect(() =>
       string().phone(undefined, false, 'Invalid phone').validateSync('bad'),
